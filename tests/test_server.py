@@ -18,17 +18,17 @@ ENV = {
     "AGENT_RUNNER_SOCKET": "/run/s",
     "AGENT_RUNNER_STATE": "/state",
     "AGENT_RUNNER_HARNESSES": "/harnesses.json",
-    "AGENT_RUNNER_NOTIFY": "notify-alex",
+    "AGENT_RUNNER_NOTIFY": "notify-me",
 }
 
 
 def test_settings_from_the_environment() -> None:
-    s = Settings.from_env({**ENV, "AGENT_RUNNER_NOTIFY": "notify-alex --quiet"})
+    s = Settings.from_env({**ENV, "AGENT_RUNNER_NOTIFY": "notify-me --quiet"})
     assert s == Settings(
         Path("/run/s"),
         Path("/state"),
         Path("/harnesses.json"),
-        ["notify-alex", "--quiet"],
+        ["notify-me", "--quiet"],
     )
 
 

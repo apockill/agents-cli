@@ -15,8 +15,7 @@ from typing import Literal
 import pytest
 from pydantic import BaseModel
 
-# The package from this source tree, wherever pytest runs from (`just test` from the repository's
-# root; the nix build from here).
+# The package from this source tree, wherever pytest runs from.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from agent_runner.api_types import SessionStatus

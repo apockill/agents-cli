@@ -1,4 +1,4 @@
-"""`agent wait`: block until a job needs its starter (Hermes runs it as a background waiter).
+"""`agent wait`: block until a job needs its starter (run it as a background waiter).
 
 It returns (and the CLI exits 0, so a background waiter wakes its owner) when the job
   - waits for an answer (a permission or a question)    -> "WAITING", then the requests and the

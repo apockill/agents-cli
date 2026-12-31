@@ -1,4 +1,4 @@
-"""Tests for notify.py: telling Alex, and reporting when that fails."""
+"""Tests for notify.py: telling the user, and reporting when that fails."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def test_a_failing_command_reports_its_exit_and_stderr() -> None:
 
 
 def test_a_missing_command() -> None:
-    outcome = send(["/nonexistent/notify-alex"])
+    outcome = send(["/nonexistent/notify"])
     assert not outcome.ok and "FileNotFoundError" in str(outcome.error)
 
 

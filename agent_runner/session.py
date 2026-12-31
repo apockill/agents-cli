@@ -42,8 +42,8 @@ from .vendors import trust_folder
 
 @dataclass(frozen=True)
 class Services:
-    """What every session shares: the harnesses, the event bus, the way to tell Alex (and what
-    limits Alex has heard of), and who's calling (the runner's name for its sessions' marker).
+    """What every session shares: the harnesses, the event bus, the way to tell the user (and what
+    limits they have heard of), and who's calling (the runner's name for its sessions' marker).
     """
 
     config: Config
@@ -136,7 +136,7 @@ class Session(Turns):
 
     @override
     async def fail(self, reason: str) -> None:
-        """Failing loudly: the state says why, Alex is told, the agent ends."""
+        """Failing loudly: the state says why, the user is told, the agent ends."""
         self.set_state("failed", reason)
         self.emit(Failed(message=reason))
         self.tell_alex(
@@ -157,7 +157,7 @@ class Session(Turns):
 
     @override
     def parked(self, event: Event) -> None:
-        """A request parked: Alex is told if nobody answers it in parked_notify_seconds."""
+        """A request parked: the user is told if nobody answers it in parked_notify_seconds."""
         self.spawn(self.unanswered(event, self.services.config.parked_notify_seconds))
 
     async def unanswered(self, event: Event, after: float) -> None:

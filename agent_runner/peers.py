@@ -1,7 +1,7 @@
 """Who calls the API: from outside the runner, or from inside one of its sessions.
 
 The socket is its user's only (0600), and every session's processes run as that user, so the
-socket can't tell a session's processes from Hermes. The runner tells them apart by the caller's
+socket can't tell a session's processes from others. The runner tells them apart by the caller's
 process (the socket's SO_PEERCRED pid, server.py):
   - a descendant of a session's agent process is that session;
   - a process that left that tree but still has a session's marker (AGENT_RUNNER_SESSION and
@@ -9,7 +9,7 @@ process (the socket's SO_PEERCRED pid, server.py):
   - in the service, a process in the service's own cgroup is too: every agent and everything it
     starts stays there (a cgroup can't be left without privileges), even with no marker left.
 A request from inside a session is refused unless the session was started with allow_runner, so a
-fenced session (a Sculpt builder) can't start an unfenced one or answer another's requests.
+fenced session can't start an unfenced one or answer another's requests.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""limits.py: a usage limit read from the turn error's data, and telling Alex once per reset."""
+"""limits.py: a usage limit read from the turn error's data, and telling the user once per reset."""
 
 from __future__ import annotations
 

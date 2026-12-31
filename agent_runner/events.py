@@ -186,7 +186,7 @@ class Failed(Strict):
 
 
 class Notified(Strict):
-    """Alex was told something (notify-alex), or sending it failed."""
+    """The user was told something (the notify command), or sending it failed."""
 
     kind: Literal["notified"] = "notified"
     message: str

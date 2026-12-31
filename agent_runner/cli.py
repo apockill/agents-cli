@@ -61,7 +61,7 @@ failed start prints the runner's error instead (and `resets_at: <Unix seconds>` 
 limit: the session stays, limited) and exits 1.
 
 The vendor's defaults apply unless an option says otherwise; give one only for a reason you can
-state (hermes/AGENTS.md).
+state.
 """
 
 SEND = """\
@@ -87,9 +87,9 @@ A plain-text rendering of the session's events: prompts as `> ...`, the agent's 
 
 RESTART = """\
 Every agent process ends and the sessions go offline; systemd starts the service again as its
-current version (how a new runner from a switch takes effect), and each session resumes on its
+current version (how a new runner takes effect), and each session resumes on its
 next message. Refused while a turn runs or a request waits, naming the sessions; with --force their
-turns are lost (Alex is told which) and their queued messages kept.
+turns are lost (the notify command says which) and their queued messages kept.
 """
 
 
@@ -97,7 +97,7 @@ def parser(prog: str) -> Parser:
     p = Parser(
         prog=prog,
         description="The coding agents' sessions on the agent runner"
-        " (agents/runner/README.md). `agent <verb> --help` for each verb.",
+        " (README.md). `agent <verb> --help` for each verb.",
     )
     sub = p.add_subparsers(dest="verb", required=True, parser_class=Parser)
 
@@ -118,12 +118,12 @@ def parser(prog: str) -> Parser:
     s.add_argument("--task", help="its first message (instead of a task file)")
     s.add_argument(
         "--harness",
-        help="claude or antigravity (default: the runner's, set in nix-config)",
+        help="one in the harnesses file, by name (default: that file's default)",
     )
     s.add_argument(
         "--model",
         help="one the harness offers (Claude's aliases such as opus, or a full model id;"
-        " `agy models` lists Antigravity's). Default: the harness's default model in nix-config,"
+        " `agy models` lists Antigravity's). Default: the harness's model in the harnesses file,"
         " else the harness's own",
     )
     s.add_argument(
@@ -387,7 +387,7 @@ def main(argv: Sequence[str], environ: dict[str, str], prog: str) -> int:
     socket = environ.get("AGENT_RUNNER_SOCKET")
     if not socket:
         print(
-            f"{prog}: AGENT_RUNNER_SOCKET isn't set (agents/runner/default.nix sets it)",
+            f"{prog}: AGENT_RUNNER_SOCKET isn't set (see README.md)",
             file=sys.stderr,
         )
         return 1

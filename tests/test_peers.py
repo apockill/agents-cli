@@ -33,7 +33,7 @@ def process(
 @pytest.fixture
 def proc(tmp_path: Path) -> Path:
     """The runner (100, in its service's cgroup) with one agent (200); a tool of the agent's
-    (300 -> 301, its comm with a space and a parenthesis); Hermes (500) elsewhere."""
+    (300 -> 301, its comm with a space and a parenthesis); others (500) elsewhere."""
     proc = tmp_path / "proc"
     service = (
         "/user.slice/user-993.slice/user@993.service/app.slice/agent-runner.service"

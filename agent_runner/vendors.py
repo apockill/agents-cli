@@ -1,6 +1,6 @@
 """Where the harnesses differ: chosen by what each advertises over ACP or by the harnesses file,
-never by the harness's name. A new harness should need only its own directory and entry in that
-file; what isn't said there has a plain ACP default.
+never by the harness's name. A new harness should need only its own entry in that file;
+what isn't said there has a plain ACP default.
 
 A message goes into a running turn as a second session/prompt, unless the harness advertises
 `_session/steering`. ACP doesn't say yet what a harness does with that prompt, so a new one needs

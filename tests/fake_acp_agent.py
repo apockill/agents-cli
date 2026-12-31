@@ -18,7 +18,7 @@ with a usage limit resetting at <t> (Unix seconds), "limit-unknown" with one tha
 "fail" with a server error. "call <socket> <path>" has a tool's process (a grandchild) GET the
 runner's API and say the answer's status line; "call-escaped" does it from a process that left
 the agent's tree (double fork). "umask" says the agent's umask. A prompt with lines starting
-"fake: " (a kanban card's brief) does what its last one says.
+"fake: " does what its last one says.
 """
 
 from __future__ import annotations

@@ -43,7 +43,7 @@ def runner(tmp: Path) -> Runner:
         }
     )
     return Runner(
-        config, Store(tmp / "state"), Printed(["notify-alex"]), Peers(str(tmp / "sock"))
+        config, Store(tmp / "state"), Printed(["notify-me"]), Peers(str(tmp / "sock"))
     )
 
 
@@ -136,7 +136,7 @@ def test_load_puts_live_sessions_offline_and_continues_seq(
     record = json.loads(r.sessions["busy"].files.record.read_text())
     assert record["state"] == "offline"
     assert [s.name for s in r.summaries()] == ["quiet", "done", "away", "busy"]
-    # Alex hears of the turn the restart cut short (notify-alex; here only stderr).
+    # The user hears of the turn the restart cut short (here only stderr).
     assert (
         "the runner restarted during the turns of busy; they're offline"
         in capsys.readouterr().err

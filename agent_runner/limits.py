@@ -3,7 +3,7 @@
 Read from the error's data, never its text: claude-agent-acp fails such a turn with
 `data = {"errorKind": "rate_limit", "rateLimit": {"resetsAt": <Unix seconds>, "rateLimitType":
 "five_hour", ...}}` (its result-end.js, `turnErrorData`). The session goes `limited` until the
-reset, `send` refuses it with a 429 until then, and Alex hears of it once per reset.
+reset, `send` refuses it with a 429 until then, and the user hears of it once per reset.
 """
 
 from __future__ import annotations
@@ -74,10 +74,10 @@ def describe(limit: Limit) -> str:
 
 @dataclass
 class LimitNotices:
-    """Alex hears of a limit once per reset, whichever session hits it first."""
+    """The user hears of a limit once per reset, whichever session hits it first."""
 
     told: set[tuple[str, float]] = field(default_factory=set)
-    # A limit without a reset time: when Alex was last told, per harness.
+    # A limit without a reset time: when the user was last told, per harness.
     told_unknown: dict[str, float] = field(default_factory=dict)
 
     def first(self, harness: str, limit: Limit, now: float) -> bool:

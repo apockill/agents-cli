@@ -43,7 +43,7 @@ class Runner:
 
     def load(self) -> None:
         """The sessions from before this runner started: on record, and offline if they were up.
-        Alex is told of turns the restart cut short, and of records that can't be read (those
+        The user is told of turns the restart cut short, and of records that can't be read (those
         stay, as failed sessions, until a start reuses the name)."""
         records, unreadable = self.store.load(time.time())
         for record in records:
@@ -205,7 +205,7 @@ class Runner:
         return [summary(s) for s in by_age]
 
     async def shutdown(self) -> None:
-        """Every agent ends; sessions stay resumable. Alex is told of turns this cuts short
+        """Every agent ends; sessions stay resumable. The user is told of turns this cuts short
         (here when the runner stops; at the next start when it didn't get to)."""
         if busy := self.busy():
             self.notifier.notify(

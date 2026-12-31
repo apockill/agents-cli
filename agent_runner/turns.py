@@ -6,7 +6,7 @@ a prompt that was steered over at once, long before the work is done, so the tur
 of its prompts is open, and the last answer says how it ended.
 
 A turn that fails is an `error` event with the agent's own error kind and data. A usage limit
-(limits.py) makes the session `limited` until the reset, and Alex is told once per reset; other
+(limits.py) makes the session `limited` until the reset, and the user is told once per reset; other
 failures are told once they repeat (REPEATED_FAILURES in a row). Queued messages are in the
 session's record, so a runner restart doesn't lose them, and they go before a newer message.
 """
@@ -232,7 +232,7 @@ class Turns(Inbox):
 
     def limited(self, limit: Limit) -> None:
         """The account's usage limit: `limited` until it resets (then `idle` again by itself);
-        queued messages stay queued. Alex hears of it once per reset."""
+        queued messages stay queued. The user hears of it once per reset."""
         self.record.limit = limit
         self.save()
         now = time.time()

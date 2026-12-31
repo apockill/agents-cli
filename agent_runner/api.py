@@ -44,7 +44,7 @@ from .render import render
 from .runner import Runner, status
 from .session import Session
 
-DOCS = "see agents/runner/agent_runner/api_types.py"
+DOCS = "see agent_runner/api_types.py"
 # The scope's extension in which server.py's protocol gives the calling process's pid (the
 # socket's SO_PEERCRED).
 PEER_PID = "agent_runner.peer"

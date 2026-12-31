@@ -1,9 +1,9 @@
 """Live smoke tests: a real Claude (Haiku) and a real Antigravity (Flash) session on a private
-runner. They skip unless AGENT_RUNNER_LIVE_HARNESSES names the runner's harnesses file (the store
-path in the `agent` wrapper's AGENT_RUNNER_HARNESSES), and each skips without its harness's
-sign-in: Claude's token in the environment (its pass_env), agy's token file in ~/.gemini.
+runner. They skip unless AGENT_RUNNER_LIVE_HARNESSES names the runner's harnesses file, and each
+skips without its harness's sign-in: Claude's token in the environment (its pass_env), agy's token
+file in ~/.gemini.
 
-  AGENT_RUNNER_LIVE_HARNESSES=$(grep -o '/nix/store/[^ ]*harnesses.json' $(which agent)) \\
+  AGENT_RUNNER_LIVE_HARNESSES=/path/to/harnesses.json \\
     CLAUDE_CODE_OAUTH_TOKEN=... pytest tests/test_live.py
 """
 

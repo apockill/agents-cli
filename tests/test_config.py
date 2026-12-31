@@ -17,7 +17,7 @@ def write(tmp_path: Path, data: JsonObject) -> Path:
     return path
 
 
-def test_the_harnesses_file_as_default_nix_writes_it(tmp_path: Path) -> None:
+def test_a_whole_harnesses_file(tmp_path: Path) -> None:
     config = Config.load(
         write(
             tmp_path,

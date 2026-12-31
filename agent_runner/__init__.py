@@ -1,4 +1,4 @@
-"""The agent runner: every coding agent session on ai-box, over the Agent Client Protocol.
+"""The agent runner: coding agents' sessions over the Agent Client Protocol.
 
 `agent serve` is the service (server.py). Each session is a harness's own ACP server
 (claude-agent-acp, `agy acp`) running as a subprocess of the service; the service holds the
@@ -11,7 +11,7 @@ It is built on libraries for everything they cover: the ACP Python SDK (agent-cl
 the JSON-RPC connection, the protocol's pydantic models), pydantic for the runner's own records,
 FastAPI and uvicorn for the API, httpx for the CLI's calls. What is the runner's own: sessions
 that outlive their callers, the event log and its fan-out, parking requests until someone answers,
-jobs and `wait`, the vendors' differences, notifying Alex, and the CLI.
+jobs and `wait`, the vendors' differences, the notify command, and the CLI.
 
 The modules, from the bottom up:
   base, errors  the strict pydantic base and the expected failures
@@ -19,7 +19,7 @@ The modules, from the bottom up:
   events      the events; store: sessions on disk; bus: numbering, fan-out
   vendors     where the harnesses differ; agent: one agent process on the ACP SDK; opening: its
               session (new, resumed, loaded), mode and model
-  parking     permissions and questions waiting for an answer; notify: telling Alex
+  parking     permissions and questions waiting for an answer; notify: the notify command
   limits      usage limits, from the turn error's data
   inbox       what its agent sends a session; turns: its turns, failures and queue; session: one
               session, its process and state

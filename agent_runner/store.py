@@ -46,7 +46,7 @@ class Record(StrictMutable):
     reason: str | None = None
     model: str | None = None
     mode: str | None = None
-    # Who started it: free text such as "job: <title>", "sculpt: <project>".
+    # Who started it: free text such as "job: <title>".
     origin: str | None = None
     # Extra environment for the harness, as given to `start` (kept for resumes).
     env: dict[str, str] = {}
@@ -69,7 +69,7 @@ class Record(StrictMutable):
     # Turns that failed in a row; messages from the agent that didn't fit ACP.
     failed_turns: int = 0
     misfits: int = 0
-    # The last time telling Alex failed, and why (cleared when telling succeeds).
+    # The last time the notify command failed, and why (cleared when it succeeds).
     notify_error: str | None = None
 
 

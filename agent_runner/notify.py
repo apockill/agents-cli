@@ -1,4 +1,4 @@
-"""Telling Alex a session failed: AGENT_RUNNER_NOTIFY (notify-alex), the message as last argument."""
+"""Telling the user a session failed: AGENT_RUNNER_NOTIFY, the message as its last argument."""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 """turns.py: how turns fail (usage limits, repeats), the queue across restarts, and what the
-runner tells Alex; against the stand-in agent, which fails turns as claude-agent-acp does.
+runner tells the user; against the stand-in agent, which fails turns as claude-agent-acp does.
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ def test_a_usage_limit_fails_the_start_with_429_and_its_reset(service: Service) 
     # Sends are refused until the reset, with it.
     e = refused(service, "POST", "/v1/sessions/l/send", {"text": "again"})
     assert (e.status, e.resets_at) == (429, float(resets))
-    # Alex hears once per reset, whichever session hits it.
+    # The user hears once per reset, whichever session hits it.
     wait_for(lambda: notified(service))
     service.start_session("m")
     service.call("POST", "/v1/sessions/m/send", {"text": f"limit {resets}"})
@@ -142,7 +142,7 @@ def test_the_compaction_window_is_recorded(service: Service) -> None:
     # None set: the harness's own default, and nothing recorded.
     service.start_session("w", harness="windowed")
     assert service.status("w").compact_window is None
-    # The caller's (Sculpt's builders set 200k).
+    # The caller's.
     service.start_session("v", harness="windowed", env={"WINDOW": "200000"})
     assert service.status("v").compact_window == 200000
     service.start_session("n")
@@ -151,7 +151,7 @@ def test_the_compaction_window_is_recorded(service: Service) -> None:
 
 @pytest.fixture
 def strict(tmp_path: Path) -> Iterator[Service]:
-    """A runner that tells Alex of a request left unanswered after 0.5 s, and runs its harnesses
+    """A runner that tells the user of a request left unanswered after 0.5 s, and runs its harnesses
     with umask 0027."""
     s = Service(
         tmp_path,

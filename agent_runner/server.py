@@ -1,10 +1,10 @@
 """`agent serve`: the service, the API served by uvicorn on the unix socket. Its settings come
-from the environment (default.nix sets them):
+from the environment:
 
 AGENT_RUNNER_SOCKET     the API's unix socket
 AGENT_RUNNER_STATE      the state folder: sessions/<name>/{session.json,events.jsonl,agent.log}
 AGENT_RUNNER_HARNESSES  the harnesses file (JSON)
-AGENT_RUNNER_NOTIFY     the command that tells Alex when a session fails (message as last argument)
+AGENT_RUNNER_NOTIFY     the notify command, run when a session fails (message as last argument)
 AGENT_RUNNER_OWN_CGROUP 1 in the service: its cgroup is its own, so a caller in it is inside a
                         session (peers.py)
 """
@@ -56,9 +56,7 @@ class Settings:
         def need(name: str) -> str:
             value = environ.get(name)
             if not value:
-                raise SettingMissing(
-                    f"{name} isn't set (agents/runner/default.nix sets it)"
-                )
+                raise SettingMissing(f"{name} isn't set (see README.md)")
             return value
 
         return cls(
